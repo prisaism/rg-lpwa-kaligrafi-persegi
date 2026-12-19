@@ -47,24 +47,24 @@
     imgEl.alt = item.label || product.shortName;
   }
 
-  function getUtmTag() {
-    var params = new URLSearchParams(window.location.search);
-    var camp = params.get('utm_campaign');
-    return camp ? ' [Ref: ' + product.sku + ' | ' + camp + ']' : ' [Ref: ' + product.sku + ']';
-  }
-
-  function buildWhatsAppUrl(variant) {
+  function buildWhatsAppUrl(variant, intent) {
+    var compactSize = String(variant.label || '')
+      .replace(/\s*[×x]\s*/gi, 'x')
+      .replace(/\s+/g, '');
     var message =
-      'Assalamualaikum / Hi ERGOO, saya berminat dengan ' +
-      product.shortName +
-      ' (Saiz: ' +
-      variant.label +
-      ' [' +
-      variant.code +
-      '], Harga: ' +
-      formatRM(variant.price) +
-      '). Boleh kongsikan link Shopee Malaysia untuk saya buat tempahan?' +
-      getUtmTag();
+      intent === 'order'
+        ? 'Hi ERGOO, nak order Khat ' + product.shortName + ' saiz ' + compactSize + '. Boleh proses?'
+        : 'Hi ERGOO, nak tanya Khat ' + product.shortName + ' saiz ' + compactSize + '. Boleh bantu?';
+
+    if (message.length > 80) {
+      message =
+        'Hi ERGOO, nak ' +
+        (intent === 'order' ? 'order ' : 'tanya ') +
+        product.shortName +
+        ' ' +
+        compactSize +
+        '.';
+    }
 
     return 'https://wa.me/' + globalCfg.whatsappNumber + '?text=' + encodeURIComponent(message);
   }
@@ -103,7 +103,7 @@
     });
   }
 
-  function trackWhatsAppClick() {
+  function trackWhatsAppClick(intent) {
     if (!globalCfg.metaPixelId || typeof window.fbq !== 'function') {
       return;
     }
@@ -111,6 +111,7 @@
     var payload = {
       content_ids: [v.code],
       content_name: product.shortName + ' - ' + v.label,
+      content_category: intent === 'order' ? 'wa_order' : 'wa_tanya',
       currency: 'MYR',
       value: v.price
     };
@@ -179,15 +180,30 @@
       lbl.className = 'size-chip-label';
       lbl.textContent = v.label;
 
-      var prc = document.createElement('span');
-      prc.className = 'size-chip-price';
-      prc.textContent = formatRM(v.price);
-
       btn.appendChild(lbl);
-      btn.appendChild(prc);
+
+      if (globalCfg.showPrice === true) {
+        var prc = document.createElement('span');
+        prc.className = 'size-chip-price';
+        prc.textContent = formatRM(v.price);
+        btn.appendChild(prc);
+      } else {
+        var codeSpan = document.createElement('span');
+        codeSpan.className = 'size-chip-code';
+        codeSpan.textContent = v.code;
+        btn.appendChild(codeSpan);
+      }
 
       btn.addEventListener('click', function () {
         state.variantIndex = idx;
+        if (
+          typeof v.mediaIndex === 'number' &&
+          v.mediaIndex >= 0 &&
+          v.mediaIndex < (product.media || []).length
+        ) {
+          state.mediaIndex = v.mediaIndex;
+          renderGallery();
+        }
         updateDynamicState();
       });
 
@@ -197,23 +213,28 @@
 
   function updateDynamicState() {
     var v = product.variants[state.variantIndex];
-    var waUrl = buildWhatsAppUrl(v);
 
-    document.getElementById('price-current').textContent = formatRM(v.price);
-    document.getElementById('price-original').textContent = formatRM(v.originalPrice);
-    document.getElementById('badge-discount').textContent = '-' + v.discountPct + '%';
+    var priceCurrentEl = document.getElementById('price-current');
+    if (priceCurrentEl) priceCurrentEl.textContent = formatRM(v.price);
+    var priceOrigEl = document.getElementById('price-original');
+    if (priceOrigEl) priceOrigEl.textContent = formatRM(v.originalPrice);
+    var badgeDiscEl = document.getElementById('badge-discount');
+    if (badgeDiscEl) badgeDiscEl.textContent = '-' + v.discountPct + '%';
+
     document.getElementById('variant-meta').textContent =
       'Pilihan anda: ' + v.label + ' (' + v.code + ') · Berat Paket: ' + v.weightKg + ' kg';
 
     document.getElementById('spec-size').textContent = v.label + ' (Saiz Paket: ' + v.packageSize + ')';
     document.getElementById('spec-weight').textContent = v.weightKg + ' kg';
 
-    document.getElementById('sticky-price').textContent = formatRM(v.price);
-    document.getElementById('sticky-variant').textContent = 'Saiz: ' + v.label + ' · ' + v.code;
+    var stickyPriceEl = document.getElementById('sticky-price');
+    if (stickyPriceEl) stickyPriceEl.textContent = formatRM(v.price);
+    document.getElementById('sticky-variant').textContent = 'Pilihan: ' + v.label + ' · ' + v.code;
 
     var waLinks = document.querySelectorAll('.js-wa-cta');
     waLinks.forEach(function (el) {
-      el.setAttribute('href', waUrl);
+      var intent = el.getAttribute('data-wa-intent') || 'tanya';
+      el.setAttribute('href', buildWhatsAppUrl(v, intent));
     });
 
     renderVariantSection();
@@ -295,10 +316,12 @@
       top.appendChild(meta);
       card.appendChild(top);
 
-      var quote = document.createElement('p');
-      quote.className = 'review-text';
-      quote.textContent = rev.quote;
-      card.appendChild(quote);
+      if (rev.quote) {
+        var quote = document.createElement('p');
+        quote.className = 'review-text';
+        quote.textContent = rev.quote;
+        card.appendChild(quote);
+      }
 
       if (rev.photos && rev.photos.length) {
         var photosWrap = document.createElement('div');
@@ -557,7 +580,9 @@
     });
 
     document.querySelectorAll('.js-wa-cta').forEach(function (btn) {
-      btn.addEventListener('click', trackWhatsAppClick);
+      btn.addEventListener('click', function () {
+        trackWhatsAppClick(btn.getAttribute('data-wa-intent') || 'tanya');
+      });
     });
   }
 
