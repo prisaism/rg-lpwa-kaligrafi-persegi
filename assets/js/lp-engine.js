@@ -120,7 +120,9 @@
   }
 
   function renderGallery() {
+    var stage = document.getElementById('gallery-stage');
     var mainImg = document.getElementById('gallery-main-img');
+    var mainVideo = document.getElementById('gallery-main-video');
     var counterEl = document.getElementById('gallery-counter');
     var thumbsEl = document.getElementById('gallery-thumbs');
     var items = product.media || [];
@@ -129,8 +131,37 @@
       return;
     }
 
+    if (!mainVideo && stage) {
+      mainVideo = document.createElement('video');
+      mainVideo.id = 'gallery-main-video';
+      mainVideo.controls = true;
+      mainVideo.playsInline = true;
+      mainVideo.setAttribute('playsinline', '');
+      mainVideo.preload = 'none';
+      mainVideo.style.display = 'none';
+      mainVideo.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+      stage.insertBefore(mainVideo, document.getElementById('gallery-prev'));
+    }
+
     var current = items[state.mediaIndex];
-    applyImageWithFallback(mainImg, current);
+    if (current.type === 'video' && mainVideo) {
+      mainImg.style.display = 'none';
+      mainVideo.style.display = 'block';
+      mainVideo.poster = current.poster || current.src || '';
+      if (mainVideo.getAttribute('data-src') !== current.videoSrc) {
+        mainVideo.setAttribute('data-src', current.videoSrc || '');
+        mainVideo.src = current.videoSrc || '';
+      }
+    } else {
+      if (mainVideo) {
+        if (!mainVideo.paused) mainVideo.pause();
+        mainVideo.style.display = 'none';
+      }
+      mainImg.style.display = 'block';
+      applyImageWithFallback(mainImg, current);
+    }
     counterEl.textContent = state.mediaIndex + 1 + ' / ' + items.length;
 
     thumbsEl.innerHTML = '';
@@ -450,6 +481,7 @@
 
     galleryStage.addEventListener('click', function () {
       if (galleryStage.dataset.justSwiped) return;
+      if (product.media[state.mediaIndex] && product.media[state.mediaIndex].type === 'video') return;
       openLightbox(product.media, state.mediaIndex);
     });
 

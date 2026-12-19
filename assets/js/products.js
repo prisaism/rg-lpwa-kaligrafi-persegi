@@ -210,9 +210,17 @@ window.ERGOO_PRODUCTS = {
     soldCount: '174 Terjual',
     media: [
       {
+        type: 'video',
+        src: '../assets/media/kal-akd/video-kal-akd-poster.webp',
+        poster: '../assets/media/kal-akd/video-kal-akd-poster.webp',
+        videoSrc: '../assets/media/kal-akd/video-kal-akd.mp4',
+        label: 'Video Produk Asli (3D Timbul)',
+        hintFile: 'media/kal-akd/video-kal-akd.mp4'
+      },
+      {
         type: 'image',
         src: '../assets/media/kal-akd/k03-100cm-siang.webp',
-        label: 'Foto 1: Inspirasi Ruang Utama (100 × 100 cm)',
+        label: 'Foto 2: Inspirasi Ruang Utama (100 × 100 cm)',
         hintFile: 'media/kal-akd/k03-100cm-siang.webp'
       },
       {
@@ -271,8 +279,8 @@ window.ERGOO_PRODUCTS = {
       }
     ],
     variants: [
-      { code: 'KAL-AKD80', label: '80 × 80 cm', mediaIndex: 3, price: 256.99, originalPrice: 367.13, discountPct: 30, weightKg: 6, packageSize: '85 × 85 × 5 cm' },
-      { code: 'KAL-AKD100', label: '100 × 100 cm', mediaIndex: 4, price: 365.75, originalPrice: 522.50, discountPct: 30, weightKg: 7, packageSize: '105 × 105 × 5 cm' }
+      { code: 'KAL-AKD80', label: '80 × 80 cm', mediaIndex: 4, price: 256.99, originalPrice: 367.13, discountPct: 30, weightKg: 6, packageSize: '85 × 85 × 5 cm' },
+      { code: 'KAL-AKD100', label: '100 × 100 cm', mediaIndex: 5, price: 365.75, originalPrice: 522.50, discountPct: 30, weightKg: 7, packageSize: '105 × 105 × 5 cm' }
     ],
     descShort:
       'Kaligrafi Ayat Kursi disusun dalam siluet titisan air (tetes) di atas panel persegi Plywood Grade A. Huruf kayu timbul 2.5 mm di atas papan asas 8 mm memantulkan bayangan lembut apabila terkena lampu rumah, membantu dinding polos kelihatan lebih hidup.',
@@ -383,9 +391,17 @@ window.ERGOO_PRODUCTS = {
     soldCount: '174 Terjual',
     media: [
       {
+        type: 'video',
+        src: '../assets/media/kal-sd/video-kal-sd-poster.webp',
+        poster: '../assets/media/kal-sd/video-kal-sd-poster.webp',
+        videoSrc: '../assets/media/kal-sd/video-kal-sd.mp4',
+        label: 'Video Produk Asli (3D Timbul)',
+        hintFile: 'media/kal-sd/video-kal-sd.mp4'
+      },
+      {
         type: 'image',
         src: '../assets/media/kal-sd/k01-80cm-siang.webp',
-        label: 'Foto 1: Terpasang di Ruang Tamu Siang (80 × 80 cm)',
+        label: 'Foto 2: Terpasang di Ruang Tamu Siang (80 × 80 cm)',
         hintFile: 'media/kal-sd/k01-80cm-siang.webp'
       },
       {
@@ -444,8 +460,8 @@ window.ERGOO_PRODUCTS = {
       }
     ],
     variants: [
-      { code: 'KAL-SD3B80', label: '80 × 80 cm', mediaIndex: 3, price: 256.99, originalPrice: 367.13, discountPct: 30, weightKg: 11, packageSize: '85 × 85 × 5 cm' },
-      { code: 'KAL-SD3B100', label: '100 × 100 cm', mediaIndex: 4, price: 365.75, originalPrice: 522.50, discountPct: 30, weightKg: 15, packageSize: '105 × 105 × 5 cm' }
+      { code: 'KAL-SD3B80', label: '80 × 80 cm', mediaIndex: 4, price: 256.99, originalPrice: 367.13, discountPct: 30, weightKg: 11, packageSize: '85 × 85 × 5 cm' },
+      { code: 'KAL-SD3B100', label: '100 × 100 cm', mediaIndex: 5, price: 365.75, originalPrice: 522.50, discountPct: 30, weightKg: 15, packageSize: '105 × 105 × 5 cm' }
     ],
     descShort:
       'Potongan kayu timbul Ayat 1000 Dinar di atas papan asas Plywood Grade A 8 mm, sesuai dijadikan titik tumpu yang tenang di ruang keluarga, ruang pejabat rumah, atau premis perniagaan anda.',
@@ -529,9 +545,17 @@ window.ERGOO_PRODUCTS = {
     soldCount: '174 Terjual',
     media: [
       {
+        type: 'video',
+        src: '../assets/media/kal-ah/video-kal-ah-poster.webp',
+        poster: '../assets/media/kal-ah/video-kal-ah-poster.webp',
+        videoSrc: '../assets/media/kal-ah/video-kal-ah.mp4',
+        label: 'Video Produk Asli (3D Timbul)',
+        hintFile: 'media/kal-ah/video-kal-ah.mp4'
+      },
+      {
         type: 'image',
         src: '../assets/media/kal-ah/k01-100cm-siang.webp',
-        label: 'Foto 1: Terpasang di Ruang Tamu Siang (100 × 100 cm)',
+        label: 'Foto 2: Terpasang di Ruang Tamu Siang (100 × 100 cm)',
         hintFile: 'media/kal-ah/k01-100cm-siang.webp'
       },
       {
@@ -584,7 +608,7 @@ window.ERGOO_PRODUCTS = {
       }
     ],
     variants: [
-      { code: 'KAL-AHP100', label: '100 × 100 cm', mediaIndex: 3, price: 365.75, originalPrice: 522.50, discountPct: 30, weightKg: 8, packageSize: '105 × 105 × 5 cm' }
+      { code: 'KAL-AHP100', label: '100 × 100 cm', mediaIndex: 4, price: 365.75, originalPrice: 522.50, discountPct: 30, weightKg: 8, packageSize: '105 × 105 × 5 cm' }
     ],
     descShort:
       'Rekaan 99 Nama Allah dalam format persegi 100 × 100 cm. Dibuat dalam saiz besar supaya setiap kotak dan potongan huruf kayu 2.5 mm kekal tajam, jelas dibaca, dan kemas digantung di ruang tamu atau bilik solat.',

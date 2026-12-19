@@ -159,11 +159,18 @@ body {
   user-select: none;
 }
 
-.gallery-stage img,
-.gallery-stage video {
+.gallery-stage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+.gallery-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--bg);
   display: block;
 }
 
